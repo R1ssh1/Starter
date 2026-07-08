@@ -57,12 +57,106 @@
       </div>
     </section>
 
-    <!-- Placeholder sections for anchors -->
-    <section id="about" class="container"></section>
-    <section id="menu" class="container"></section>
-    <section id="gallery" class="container"></section>
-    <section id="visit" class="container"></section>
+    <!-- Sections -->
+    <section id="about" class="section-about">
+      <div class="container about-container">
+        <div class="about-content">
+          <h2 id="about-heading"></h2>
+          <p id="about-body"></p>
+        </div>
+        <div class="about-image-wrapper">
+          <img id="about-image" src="" alt="" class="photo-card">
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="section-menu">
+      <div class="container menu-container">
+        <h2 class="section-title">Menu</h2>
+        <div id="menu-content" class="menu-content">
+          <!-- Menu categories and items injected via JS -->
+        </div>
+      </div>
+    </section>
+    <!-- Gallery Section -->
+    <section id="gallery" class="section-gallery">
+      <div class="container gallery-container">
+        <h2 class="section-title">Gallery</h2>
+        <div id="gallery-content" class="gallery-grid">
+          <!-- Gallery images injected via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit Section -->
+    <section id="visit" class="section-visit">
+      <div class="container visit-container">
+        <h2 class="section-title">Visit Us</h2>
+        <div class="visit-grid">
+          
+          <div class="visit-details">
+            <div class="detail-block">
+              <h3>Location</h3>
+              <p id="visit-address"></p>
+            </div>
+            <div class="detail-block">
+              <h3>Hours</h3>
+              <p id="visit-hours"></p>
+            </div>
+            <div class="detail-block">
+              <h3>Contact</h3>
+              <p><a href="#" id="visit-email"></a></p>
+            </div>
+            <div class="detail-block">
+              <a href="#" id="visit-whatsapp-btn" class="button-primary whatsapp-btn" target="_blank" rel="noopener noreferrer">
+                Chat on WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <div class="visit-form-map">
+            <form class="contact-form" onsubmit="event.preventDefault();">
+              <h3>Send a message</h3>
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required>
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+              </div>
+              <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="3" required></textarea>
+              </div>
+              <button type="submit" class="button-primary">Send</button>
+            </form>
+            <div class="map-wrapper">
+              <iframe id="visit-map" src="" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Google Map location"></iframe>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
   </main>
+  
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-brand" id="footer-brand"></div>
+      <div class="footer-credit">
+        Site by <a href="#" id="footer-credit-link" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+    </div>
+  </footer>
+  
+  <dialog id="gallery-modal" class="gallery-modal" aria-label="Image gallery">
+    <button id="modal-close" class="modal-close" aria-label="Close modal">
+      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <img id="modal-image" src="" alt="">
+  </dialog>
   
   <!-- Config and scripts -->
   <script src="config.js"></script>

@@ -23,6 +23,37 @@ document.addEventListener("DOMContentLoaded", () => {
     whatsappLink.href = `https://wa.me/${CAFE_CONFIG.visit.whatsappNumber}`;
   }
 
+  // Mobile Nav Toggle
+  const navToggle = document.getElementById("nav-toggle");
+  const navLinks = document.getElementById("nav-links");
+  const iconMenu = navToggle?.querySelector(".icon-menu");
+  const iconClose = navToggle?.querySelector(".icon-close");
+
+  if (navToggle && navLinks) {
+    navToggle.addEventListener("click", () => {
+      const isExpanded = navToggle.getAttribute("aria-expanded") === "true";
+      navToggle.setAttribute("aria-expanded", !isExpanded);
+      navLinks.classList.toggle("is-open");
+      
+      if (iconMenu && iconClose) {
+        iconMenu.style.display = isExpanded ? "block" : "none";
+        iconClose.style.display = isExpanded ? "none" : "block";
+      }
+    });
+
+    // Close menu when a link is clicked
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navToggle.setAttribute("aria-expanded", "false");
+        navLinks.classList.remove("is-open");
+        if (iconMenu && iconClose) {
+          iconMenu.style.display = "block";
+          iconClose.style.display = "none";
+        }
+      });
+    });
+  }
+
   // 3. Populate Hero
   const heroHeading = document.getElementById("hero-heading");
   const heroSubheading = document.getElementById("hero-subheading");
@@ -39,6 +70,132 @@ document.addEventListener("DOMContentLoaded", () => {
     heroImage.alt = CAFE_CONFIG.hero.imageAlt || "Hero Image";
   }
   
+  // 4. Populate About
+  const aboutHeading = document.getElementById("about-heading");
+  const aboutBody = document.getElementById("about-body");
+  const aboutImage = document.getElementById("about-image");
+
+  if (aboutHeading && CAFE_CONFIG.about) {
+    aboutHeading.textContent = CAFE_CONFIG.about.heading;
+  }
+  if (aboutBody && CAFE_CONFIG.about) {
+    aboutBody.textContent = CAFE_CONFIG.about.body;
+  }
+  if (aboutImage && CAFE_CONFIG.about) {
+    aboutImage.src = CAFE_CONFIG.about.image;
+    aboutImage.alt = CAFE_CONFIG.about.imageAlt || "About Image";
+  }
+
+  // 5. Populate Menu
+  const menuContent = document.getElementById("menu-content");
+  if (menuContent && CAFE_CONFIG.menu && CAFE_CONFIG.menu.categories) {
+    CAFE_CONFIG.menu.categories.forEach((category, index) => {
+      const categoryDiv = document.createElement("details");
+      categoryDiv.className = "menu-category";
+      if (index === 0) {
+        categoryDiv.open = true; // Open the first category by default
+      }
+
+      const categoryTitle = document.createElement("summary");
+      categoryTitle.className = "category-title";
+      categoryTitle.textContent = category.name;
+      categoryDiv.appendChild(categoryTitle);
+
+      const gridDiv = document.createElement("div");
+      gridDiv.className = "menu-grid";
+
+      category.items.forEach(item => {
+        const ticketCard = document.createElement("div");
+        ticketCard.className = "ticket-card";
+
+        const nameEl = document.createElement("h4");
+        nameEl.className = "ticket-name";
+        nameEl.textContent = item.name;
+
+        const priceEl = document.createElement("span");
+        priceEl.className = "ticket-price";
+        priceEl.textContent = item.price;
+
+        ticketCard.appendChild(nameEl);
+        ticketCard.appendChild(priceEl);
+        gridDiv.appendChild(ticketCard);
+      });
+
+      categoryDiv.appendChild(gridDiv);
+      menuContent.appendChild(categoryDiv);
+    });
+  }
+
+  // 6. Populate Gallery
+  const galleryContent = document.getElementById("gallery-content");
+  const galleryModal = document.getElementById("gallery-modal");
+  const modalImage = document.getElementById("modal-image");
+  const modalClose = document.getElementById("modal-close");
+
+  if (galleryContent && CAFE_CONFIG.gallery) {
+    CAFE_CONFIG.gallery.forEach(item => {
+      const button = document.createElement("button");
+      button.className = "gallery-button";
+      button.setAttribute("aria-label", `Enlarge image: ${item.alt}`);
+
+      const img = document.createElement("img");
+      img.className = "gallery-image";
+      img.src = item.image;
+      img.alt = item.alt;
+
+      button.appendChild(img);
+      galleryContent.appendChild(button);
+
+      button.addEventListener("click", () => {
+        if (galleryModal && modalImage) {
+          modalImage.src = item.image;
+          modalImage.alt = item.alt;
+          galleryModal.showModal();
+        }
+      });
+    });
+  }
+
+  if (galleryModal && modalClose) {
+    modalClose.addEventListener("click", () => {
+      galleryModal.close();
+    });
+
+    // Close on click outside the image
+    galleryModal.addEventListener("click", (e) => {
+      if (e.target === galleryModal) {
+        galleryModal.close();
+      }
+    });
+  }
+
+  // 7. Populate Visit & Footer
+  const visitAddress = document.getElementById("visit-address");
+  const visitHours = document.getElementById("visit-hours");
+  const visitEmail = document.getElementById("visit-email");
+  const visitMap = document.getElementById("visit-map");
+  const visitWhatsapp = document.getElementById("visit-whatsapp-btn");
+
+  if (CAFE_CONFIG.visit) {
+    if (visitAddress) visitAddress.textContent = CAFE_CONFIG.visit.address;
+    if (visitHours) visitHours.textContent = CAFE_CONFIG.visit.hours;
+    if (visitEmail) {
+      visitEmail.textContent = CAFE_CONFIG.visit.email;
+      visitEmail.href = `mailto:${CAFE_CONFIG.visit.email}`;
+    }
+    if (visitMap) visitMap.src = CAFE_CONFIG.visit.mapEmbedSrc;
+    if (visitWhatsapp) visitWhatsapp.href = `https://wa.me/${CAFE_CONFIG.visit.whatsappNumber}`;
+  }
+
+  const footerBrand = document.getElementById("footer-brand");
+  const footerCreditLink = document.getElementById("footer-credit-link");
+
+  if (footerBrand) footerBrand.textContent = CAFE_CONFIG.name;
+  if (footerCreditLink && CAFE_CONFIG.footer) {
+    footerCreditLink.textContent = CAFE_CONFIG.footer.builtByName;
+    footerCreditLink.href = CAFE_CONFIG.footer.builtByUrl;
+  }
+
   // Set document title
   document.title = CAFE_CONFIG.name;
 });
