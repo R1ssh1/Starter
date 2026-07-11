@@ -84,6 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (aboutImage && CAFE_CONFIG.about) {
     aboutImage.src = CAFE_CONFIG.about.image;
     aboutImage.alt = CAFE_CONFIG.about.imageAlt || "About Image";
+    aboutImage.loading = "lazy";
   }
 
   // 5. Populate Menu
@@ -142,6 +143,7 @@ document.addEventListener("DOMContentLoaded", () => {
       img.className = "gallery-image";
       img.src = item.image;
       img.alt = item.alt;
+      img.loading = "lazy";
 
       button.appendChild(img);
       galleryContent.appendChild(button);
@@ -198,4 +200,47 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Set document title
   document.title = CAFE_CONFIG.name;
+  const pageTitle = document.getElementById("page-title");
+  if (pageTitle) pageTitle.textContent = CAFE_CONFIG.name;
+
+  // Populate meta tags for SEO
+  const metaDesc = document.getElementById("meta-description");
+  const ogTitle = document.getElementById("og-title");
+  const ogDesc = document.getElementById("og-description");
+  const ogImage = document.getElementById("og-image");
+  const ogUrl = document.getElementById("og-url");
+
+  const description = `${CAFE_CONFIG.hero.subheading} ${CAFE_CONFIG.about.body.substring(0, 120)}...`;
+  const imageUrl = CAFE_CONFIG.hero.image;
+
+  if (metaDesc) metaDesc.content = description;
+  if (ogTitle) ogTitle.content = CAFE_CONFIG.name;
+  if (ogDesc) ogDesc.content = description;
+  if (ogImage) ogImage.content = imageUrl;
+  if (ogUrl) ogUrl.content = window.location.href;
+
+  // Add scroll-reveal class to content sections (hero is already visible)
+  document.querySelectorAll("#about, #menu, #gallery, #visit").forEach(section => {
+    section.classList.add("section-reveal");
+  });
+
+  // 8. Scroll-reveal animation (respects prefers-reduced-motion)
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const revealSections = document.querySelectorAll(".section-reveal");
+
+  if (!prefersReducedMotion && revealSections.length) {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+    revealSections.forEach(section => revealObserver.observe(section));
+  } else {
+    // If reduced motion, show all immediately
+    revealSections.forEach(section => section.classList.add("is-visible"));
+  }
 });

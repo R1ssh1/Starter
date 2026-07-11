@@ -63,7 +63,7 @@ const CAFE_CONFIG = {
   visit: {
     address: "12 Church Road, Virar West, Maharashtra",
     hours: "Mon–Sun, 8:00 AM – 9:00 PM",
-    mapEmbedSrc: "REPLACE_WITH_GOOGLE_MAPS_EMBED_URL",
+    mapEmbedSrc: "https://maps.google.com/maps?q=12+Church+Road+Virar+West+Maharashtra&output=embed",
     whatsappNumber: "91XXXXXXXXXX", // digits only, no + or spaces
     email: "hello@kettleandco.example"
   },
