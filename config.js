@@ -28,26 +28,26 @@ const CAFE_CONFIG = {
       {
         name: "Coffee",
         items: [
-          { name: "Filter coffee", price: "₹120" },
-          { name: "Flat white", price: "₹160" },
-          { name: "Cold brew", price: "₹150" },
-          { name: "Pour over", price: "₹180" }
+          { name: "Filter coffee", price: "₹120", description: "Single-origin pour-over, bright and clean." },
+          { name: "Flat white", price: "₹160", description: "Double ristretto with velvety microfoam." },
+          { name: "Cold brew", price: "₹150", description: "Slow-steeped 18 hours, served over ice." },
+          { name: "Pour over", price: "₹180", description: "Hand-poured to order — ask your barista." }
         ]
       },
       {
         name: "Food",
         items: [
-          { name: "Butter croissant", price: "₹110" },
-          { name: "Avocado toast", price: "₹220" },
-          { name: "Banana bread", price: "₹130" },
-          { name: "Grilled sandwich", price: "₹190" }
+          { name: "Butter croissant", price: "₹110", description: "Crispy, flaky layers baked fresh each morning." },
+          { name: "Avocado toast", price: "₹220", description: "Smashed avocado, chilli flakes, lime on sourdough." },
+          { name: "Banana bread", price: "₹130", description: "Warm slice with honey drizzle and walnuts." },
+          { name: "Grilled sandwich", price: "₹190", description: "Mozzarella, tomato, pesto on ciabatta." }
         ]
       },
       {
         name: "Specials",
         items: [
-          { name: "Seasonal latte", price: "₹170" },
-          { name: "Chef's toast of the day", price: "₹240" }
+          { name: "Seasonal latte", price: "₹170", description: "Rotating flavours — ask what's brewing today." },
+          { name: "Chef's toast of the day", price: "₹240", description: "Market-fresh toppings on thick-cut toast." }
         ]
       }
     ]

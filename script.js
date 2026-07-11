@@ -41,7 +41,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    // Close menu when a link is clicked
     navLinks.querySelectorAll("a").forEach(link => {
       link.addEventListener("click", () => {
         navToggle.setAttribute("aria-expanded", "false");
@@ -94,7 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const categoryDiv = document.createElement("details");
       categoryDiv.className = "menu-category";
       if (index === 0) {
-        categoryDiv.open = true; // Open the first category by default
+        categoryDiv.open = true;
       }
 
       const categoryTitle = document.createElement("summary");
@@ -106,8 +105,14 @@ document.addEventListener("DOMContentLoaded", () => {
       gridDiv.className = "menu-grid";
 
       category.items.forEach(item => {
+        const itemWrap = document.createElement("div");
+        itemWrap.className = "ticket-item";
+
         const ticketCard = document.createElement("div");
         ticketCard.className = "ticket-card";
+        ticketCard.setAttribute("tabindex", "0");
+        ticketCard.setAttribute("role", "button");
+        ticketCard.setAttribute("aria-expanded", "false");
 
         const nameEl = document.createElement("h4");
         nameEl.className = "ticket-name";
@@ -119,7 +124,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
         ticketCard.appendChild(nameEl);
         ticketCard.appendChild(priceEl);
-        gridDiv.appendChild(ticketCard);
+
+        const descPanel = document.createElement("div");
+        descPanel.className = "ticket-desc";
+        descPanel.textContent = item.description || "";
+
+        ticketCard.addEventListener("click", (e) => {
+          e.stopPropagation();
+          itemWrap.classList.toggle("is-expanded");
+          const expanded = itemWrap.classList.contains("is-expanded");
+          ticketCard.setAttribute("aria-expanded", expanded);
+        });
+
+        ticketCard.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            e.stopPropagation();
+            itemWrap.classList.toggle("is-expanded");
+            const expanded = itemWrap.classList.contains("is-expanded");
+            ticketCard.setAttribute("aria-expanded", expanded);
+          }
+        });
+
+        itemWrap.appendChild(ticketCard);
+        itemWrap.appendChild(descPanel);
+        gridDiv.appendChild(itemWrap);
       });
 
       categoryDiv.appendChild(gridDiv);
@@ -163,7 +192,6 @@ document.addEventListener("DOMContentLoaded", () => {
       galleryModal.close();
     });
 
-    // Close on click outside the image
     galleryModal.addEventListener("click", (e) => {
       if (e.target === galleryModal) {
         galleryModal.close();
@@ -220,8 +248,8 @@ document.addEventListener("DOMContentLoaded", () => {
   if (ogUrl) ogUrl.content = window.location.href;
 
   // Add scroll-reveal class to content sections (hero is already visible)
-  document.querySelectorAll("#about, #menu, #gallery, #visit").forEach(section => {
-    section.classList.add("section-reveal");
+  document.querySelectorAll("#about, #menu, #gallery, #visit").forEach((section, i) => {
+    section.classList.add("section-reveal", i % 2 === 0 ? "section-reveal--left" : "section-reveal--right");
   });
 
   // 8. Scroll-reveal animation (respects prefers-reduced-motion)
@@ -240,7 +268,44 @@ document.addEventListener("DOMContentLoaded", () => {
 
     revealSections.forEach(section => revealObserver.observe(section));
   } else {
-    // If reduced motion, show all immediately
     revealSections.forEach(section => section.classList.add("is-visible"));
   }
+
+  // 9. Image fade-in on load
+  document.querySelectorAll("img").forEach(img => {
+    if (img.complete) {
+      img.classList.add("loaded");
+    } else {
+      img.addEventListener("load", () => img.classList.add("loaded"));
+      img.addEventListener("error", () => img.classList.add("loaded"));
+    }
+  });
+
+  // 10. Scroll-triggered nav shadow
+  const siteNav = document.querySelector(".site-nav");
+  const onScroll = () => {
+    siteNav?.classList.toggle("is-scrolled", window.scrollY > 8);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  // 11. Active nav-link indicator
+  const navAnchors = document.querySelectorAll(".nav-links a");
+  const sectionIds = ["home", "about", "menu", "gallery", "visit"];
+  const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
+
+  if (!prefersReducedMotion) {
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navAnchors.forEach(a => {
+            a.classList.toggle("active", a.getAttribute("href") === `#${entry.target.id}`);
+          });
+        }
+      });
+    }, { threshold: 0.3, rootMargin: "-80px 0px 0px 0px" });
+
+    sections.forEach(s => sectionObserver.observe(s));
+  }
+
+  // 12. (parallax removed by request)
 });
